@@ -9,11 +9,7 @@ AYDA Dil Akademisi için Türkçe ve Almanca kursa katılım belgesi hazırlayan
     ├── styles.css
     ├── app.js
     ├── README.md
-    └── assets/
-        ├── README-assets.txt
-        ├── logo.png   (isteğe bağlı)
-        ├── imza.png   (isteğe bağlı)
-        └── kase.png   (isteğe bağlı)
+    └── .nojekyll
 
 PDF için haricî bir kütüphane kullanılmaz. Tarayıcının yazdırma penceresindeki “PDF olarak kaydet” seçeneği kullanıldığı için vendor klasörüne ihtiyaç yoktur.
 
@@ -21,23 +17,15 @@ PDF için haricî bir kütüphane kullanılmaz. Tarayıcının yazdırma pencere
 
 1. index.html dosyasını modern bir tarayıcıda açın.
 2. Kursiyer, kurs ve belge alanlarını doldurun.
-3. Türkçe, Almanca veya iki dilli çıktı seçin.
+3. TR + DE belge oluştur düğmesine basın.
 4. PDF / Yazdır düğmesine basın.
 5. Açılan yazdırma penceresinde yazıcıyı seçin veya hedef olarak “PDF olarak kaydet” seçeneğini kullanın.
 
-Doğru renkler için tarayıcının yazdırma ayarlarında “Arka plan grafikleri” seçeneğini etkinleştirin. Uygulama A4, kenar boşluksuz ve seçilen dil sayısı kadar sayfa üretecek şekilde hazırlanmıştır.
+Her çıktı daima iki A4 sayfadan oluşur: ilk sayfa Türkçe, ikinci sayfa Almancadır. Doğru renkler için tarayıcının yazdırma ayarlarında “Arka plan grafikleri” seçeneğini etkinleştirin.
 
-## Kurumsal görseller
+## Canva düzenlemesi
 
-İsteğe bağlı görselleri assets klasörüne şu adlarla ekleyin:
-
-- logo.png
-- imza.png
-- kase.png
-
-Bu dosyalar bulunursa otomatik kullanılır. Bulunmazsa logo için kurumsal metin, imza için boş imza çizgisi ve kaşe için boş kaşe alanı gösterilir. Formdaki yükleme düğmeleriyle seçilen görseller yalnızca açık tarayıcı oturumunda kullanılır; herhangi bir yere yüklenmez ve kalıcı forma kaydedilmez.
-
-Şeffaf arka planlı PNG önerilir. Ayrıntılı ölçü önerileri assets/README-assets.txt dosyasındadır.
+Belge, PDF alındıktan sonra Canva'da logo, imza ve kaşe eklenebilmesi için sade metin logo, boş imza çizgisi ve boş kaşe alanıyla hazırlanır. Uygulamada görsel yükleme alanı bulunmaz.
 
 ## GitHub Pages yayını
 
@@ -56,22 +44,20 @@ Tüm yollar görecelidir. Uygulama hem kullanıcı/organizasyon sayfasında hem 
 - “Bu formu bu cihazda geçici olarak hatırla” seçeneği varsayılan olarak kapalıdır.
 - Hatırlama açılırsa form verileri yalnızca o tarayıcının localStorage alanına kaydedilir.
 - Hatırlama kapatıldığında veya form temizlendiğinde yerel kayıt kaldırılır.
-- Oturumda seçilen logo, imza ve kaşe görselleri localStorage alanına kaydedilmez.
 - İçerik Güvenlik Politikası ağ bağlantılarını ve haricî kaynakları engeller.
 
 Ortak veya paylaşılan bir bilgisayarda hatırlama seçeneğini açmayın. İş bittikten sonra “Formu temizle” düğmesini kullanın.
 
 ## Desteklenen davranışlar
 
-- Türkçe belge, Almanca belge veya iki sayfalı TR + DE çıktı
+- Her zaman iki sayfalı Türkçe + Almanca çıktı
 - Canlı A4 önizleme
 - A1–C2 seçimine göre iki dilde otomatik kurs adı
 - Tarihlerden otomatik hafta hesabı
 - Ders günlerinin Almancaya otomatik çevrilmesi
-- İsteğe bağlı katıldığı ders saati satırı
-- Dosya yoksa güvenli logo, imza ve kaşe fallback'leri
+- Canva düzenlemesi için boş imza ve kaşe alanları
 - 11 rakam T.C. Kimlik No kontrolü
-- Tarih ve ders saati tutarlılık kontrolleri
+- Tarih tutarlılık kontrolü
 - Mobil, klavye ve ekran okuyucu kullanımına uygun form yapısı
 
 ## Tarayıcı desteği
@@ -85,4 +71,3 @@ Kızılay Mah. Necatibey Cad. 17/7 Çankaya / Ankara
 Tel: 0312 911 25 03  
 Mobil: 0540 911 25 03 · 0540 912 25 03  
 https://www.aydadil.com/
-

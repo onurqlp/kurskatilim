@@ -26,21 +26,8 @@
     completed: { tr: "Tamamlandı", de: "Kurs abgeschlossen" }
   };
 
-  var assetDefaults = {
-    logo: "assets/logo.png",
-    signature: "assets/imza.png",
-    stamp: "assets/kase.png"
-  };
-
-  var assetLabels = {
-    logo: document.getElementById("logo-file-name"),
-    signature: document.getElementById("signature-file-name"),
-    stamp: document.getElementById("stamp-file-name")
-  };
-
   var form = document.getElementById("certificate-form");
   var previewPanel = document.getElementById("document-preview");
-  var previewTitle = document.getElementById("preview-title");
   var documentStage = document.getElementById("document-stage");
   var validationSummary = document.getElementById("validation-summary");
   var appStatus = document.getElementById("app-status");
@@ -98,12 +85,7 @@
       startDate: form.elements.startDate.value,
       endDate: form.elements.endDate.value,
       courseDuration: form.elements.courseDuration.value,
-      totalHours: form.elements.totalHours.value,
-      attendedHours: form.elements.attendedHours.value,
-      lessonUnit: form.elements.lessonUnit.value,
       lessonDays: selectedDays(),
-      lessonStartTime: form.elements.lessonStartTime.value,
-      lessonEndTime: form.elements.lessonEndTime.value,
       educationType: form.elements.educationType.value,
       courseStatus: selectedValue("courseStatus"),
       documentNumber: form.elements.documentNumber.value.trim(),
@@ -182,26 +164,6 @@
     }).join(", ");
   }
 
-  function formatTimes(start, end, language) {
-    if (!start && !end) {
-      return "—";
-    }
-    if (start && end) {
-      return start + " – " + end + (language === "de" ? " Uhr" : "");
-    }
-    return (start || end) + (language === "de" ? " Uhr" : "");
-  }
-
-  function formatHours(value, unit, language) {
-    if (value === "") {
-      return "—";
-    }
-    if (language === "de") {
-      return value + " Unterrichtseinheiten à " + unit + " Minuten";
-    }
-    return value + " ders saati (" + unit + " dakika birim)";
-  }
-
   function setPageValue(page, key, value) {
     page.querySelectorAll('[data-value="' + key + '"]').forEach(function (element) {
       element.textContent = value;
@@ -231,10 +193,7 @@
       setPageValue(page, "courseNameDe", title || "Deutsch als Fremdsprache");
       setPageValue(page, "courseDatesDe", formatDateRange(state, "de"));
       setPageValue(page, "courseDurationDe", courseDurationText(weeks, "de"));
-      setPageValue(page, "totalHoursDe", formatHours(state.totalHours, state.lessonUnit, "de"));
-      setPageValue(page, "attendedHoursDe", formatHours(state.attendedHours, state.lessonUnit, "de"));
       setPageValue(page, "lessonDaysDe", formatDays(state.lessonDays, "de"));
-      setPageValue(page, "lessonTimesDe", formatTimes(state.lessonStartTime, state.lessonEndTime, "de"));
       setPageValue(page, "educationTypeDe", educationTypes[state.educationType] ? educationTypes[state.educationType].de : "—");
       setPageValue(page, "courseStatusDe", courseStatuses[state.courseStatus] ? courseStatuses[state.courseStatus].de : "—");
       setPageValue(page, "authorizedTitleDe", state.authorizedTitleDe || "Kursleitung");
@@ -242,18 +201,12 @@
       setPageValue(page, "courseNameTr", title || "Almanca Eğitim Programı");
       setPageValue(page, "courseDatesTr", formatDateRange(state, "tr"));
       setPageValue(page, "courseDurationTr", courseDurationText(weeks, "tr"));
-      setPageValue(page, "totalHoursTr", formatHours(state.totalHours, state.lessonUnit, "tr"));
-      setPageValue(page, "attendedHoursTr", formatHours(state.attendedHours, state.lessonUnit, "tr"));
       setPageValue(page, "lessonDaysTr", formatDays(state.lessonDays, "tr"));
-      setPageValue(page, "lessonTimesTr", formatTimes(state.lessonStartTime, state.lessonEndTime, "tr"));
       setPageValue(page, "educationTypeTr", educationTypes[state.educationType] ? educationTypes[state.educationType].tr : "—");
       setPageValue(page, "courseStatusTr", courseStatuses[state.courseStatus] ? courseStatuses[state.courseStatus].tr : "—");
       setPageValue(page, "authorizedTitleTr", state.authorizedTitleTr || "Kurs Yönetimi");
     }
 
-    page.querySelectorAll('[data-row="attendedHours"]').forEach(function (row) {
-      row.classList.toggle("row-hidden", state.attendedHours === "");
-    });
   }
 
   function render() {
@@ -262,33 +215,6 @@
     var dePage = document.querySelector('[data-page="de"] .document-page');
     renderPage(trPage, state, "tr");
     renderPage(dePage, state, "de");
-  }
-
-  function setOutputMode(mode, announce) {
-    var normalized = mode === "de" || mode === "both" ? mode : "tr";
-    document.body.dataset.outputMode = normalized;
-
-    document.querySelectorAll(".page-shell").forEach(function (shell) {
-      var pageLanguage = shell.dataset.page;
-      shell.hidden = normalized !== "both" && pageLanguage !== normalized;
-    });
-
-    document.querySelectorAll("[data-preview-mode]").forEach(function (button) {
-      button.setAttribute("aria-pressed", String(button.dataset.previewMode === normalized));
-    });
-
-    if (normalized === "de") {
-      previewTitle.textContent = "Almanca belge";
-    } else if (normalized === "both") {
-      previewTitle.textContent = "Türkçe + Almanca belge";
-    } else {
-      previewTitle.textContent = "Türkçe belge";
-    }
-
-    requestAnimationFrame(scalePreview);
-    if (announce) {
-      setStatus(previewTitle.textContent + " önizlemeye hazır.");
-    }
   }
 
   function scalePreview() {
@@ -329,11 +255,8 @@
     var tcInput = form.elements.tcNumber;
     var startInput = form.elements.startDate;
     var endInput = form.elements.endDate;
-    var totalInput = form.elements.totalHours;
-    var attendedInput = form.elements.attendedHours;
     var levelInputs = form.querySelectorAll('input[name="level"]');
     var dateError = document.getElementById("date-error");
-    var hoursError = document.getElementById("hours-error");
 
     clearValidation();
 
@@ -359,21 +282,6 @@
       errors.push({ input: startInput, message: "Başlangıç tarihi bitiş tarihinden sonra olamaz." });
       setFieldError(startInput, dateError, "Başlangıç tarihi bitiş tarihinden sonra olamaz.");
       endInput.setAttribute("aria-invalid", "true");
-    }
-
-    var totalHours = state.totalHours === "" ? null : Number(state.totalHours);
-    var attendedHours = state.attendedHours === "" ? null : Number(state.attendedHours);
-    if (totalHours !== null && (!Number.isFinite(totalHours) || totalHours < 0)) {
-      errors.push({ input: totalInput, message: "Toplam ders saati negatif olamaz." });
-      setFieldError(totalInput, hoursError, "Ders saati değerleri sıfırdan küçük olamaz.");
-    }
-    if (attendedHours !== null && (!Number.isFinite(attendedHours) || attendedHours < 0)) {
-      errors.push({ input: attendedInput, message: "Katıldığı ders saati negatif olamaz." });
-      setFieldError(attendedInput, hoursError, "Ders saati değerleri sıfırdan küçük olamaz.");
-    }
-    if (totalHours !== null && attendedHours !== null && attendedHours > totalHours) {
-      errors.push({ input: attendedInput, message: "Katıldığı ders saati toplam ders saatini aşamaz." });
-      setFieldError(attendedInput, hoursError, "Katıldığı ders saati toplam ders saatinden büyük olamaz.");
     }
 
     if (errors.length) {
@@ -429,8 +337,7 @@
 
     var textFields = [
       "fullName", "tcNumber", "address", "courseNameTr", "courseNameDe",
-      "startDate", "endDate", "totalHours", "attendedHours", "lessonUnit",
-      "lessonStartTime", "lessonEndTime", "educationType", "documentNumber",
+      "startDate", "endDate", "educationType", "documentNumber",
       "issueDate", "authorizedName", "authorizedTitleTr", "authorizedTitleDe"
     ];
 
@@ -474,80 +381,6 @@
     form.elements.courseNameDe.value = courseTitle(level, "de");
   }
 
-  function markAssetUnavailable(image) {
-    image.classList.add("asset-unavailable");
-    var type = image.dataset.asset;
-    if (type && assetLabels[type] && image.getAttribute("src") === assetDefaults[type]) {
-      if (type === "logo") {
-        assetLabels[type].textContent = "Logo bulunamadı — metin logo kullanılıyor";
-      } else if (type === "signature") {
-        assetLabels[type].textContent = "İmza bulunamadı — imza çizgisi kullanılıyor";
-      } else {
-        assetLabels[type].textContent = "Kaşe bulunamadı — boş kaşe alanı kullanılıyor";
-      }
-    }
-  }
-
-  function initializeAssetFallbacks() {
-    document.querySelectorAll("[data-asset]").forEach(function (image) {
-      image.addEventListener("error", function () {
-        markAssetUnavailable(image);
-      });
-      image.addEventListener("load", function () {
-        image.classList.remove("asset-unavailable");
-      });
-      if (image.complete && image.naturalWidth === 0) {
-        markAssetUnavailable(image);
-      }
-    });
-  }
-
-  function setAsset(type, source, fileName) {
-    document.querySelectorAll('[data-asset="' + type + '"]').forEach(function (image) {
-      image.classList.remove("asset-unavailable");
-      image.src = source;
-    });
-    if (assetLabels[type]) {
-      assetLabels[type].textContent = fileName;
-    }
-  }
-
-  function resetAssets() {
-    Object.keys(assetDefaults).forEach(function (type) {
-      var uploadName = type === "signature" ? "signatureUpload" : (type === "stamp" ? "stampUpload" : "logoUpload");
-      if (form.elements[uploadName]) {
-        form.elements[uploadName].value = "";
-      }
-      setAsset(type, assetDefaults[type], assetDefaults[type] + " aranır");
-    });
-  }
-
-  function handleUpload(event, type) {
-    var file = event.target.files && event.target.files[0];
-    if (!file) {
-      return;
-    }
-    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) {
-      event.target.value = "";
-      setStatus("Lütfen PNG, JPG veya WebP biçiminde bir görsel seçin.");
-      return;
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      event.target.value = "";
-      setStatus("Görsel dosyası en fazla 5 MB olabilir.");
-      return;
-    }
-    var reader = new FileReader();
-    reader.addEventListener("load", function () {
-      setAsset(type, String(reader.result), file.name + " · yalnızca bu oturum");
-      setStatus(file.name + " belgeye eklendi.");
-    });
-    reader.addEventListener("error", function () {
-      setStatus("Görsel okunamadı. Lütfen başka bir dosya deneyin.");
-    });
-    reader.readAsDataURL(file);
-  }
-
   function setStartupDefaults() {
     form.elements.documentNumber.value = defaultDocumentNumber();
     form.elements.issueDate.value = todayForInput();
@@ -559,12 +392,10 @@
     form.elements.authorizedName.value = "";
     form.elements.authorizedTitleTr.value = "Kurs Yönetimi";
     form.elements.authorizedTitleDe.value = "Kursleitung";
-    resetAssets();
-    setOutputMode("tr", false);
     clearValidation();
     render();
     persistStateIfAllowed();
-    setStatus("Belge numarası, tarih, yetkili ve görseller başlangıç ayarlarına döndü.");
+    setStatus("Belge numarası, tarih ve yetkili bilgileri başlangıç ayarlarına döndü.");
   }
 
   function clearEntireForm() {
@@ -574,20 +405,16 @@
     form.elements.address.value = "";
     form.elements.startDate.value = "";
     form.elements.endDate.value = "";
-    form.elements.totalHours.value = "";
-    form.elements.attendedHours.value = "";
     form.elements.authorizedName.value = "";
     updateCourseNames();
     updateDurationField();
     setStartupDefaults();
-    resetAssets();
     rememberCheckbox.checked = false;
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch (ignored) {
       setStatus("Form temizlendi; tarayıcı yerel kaydı ayrıca temizleyemedi.");
     }
-    setOutputMode("tr", false);
     clearValidation();
     render();
     setStatus("Form verileri ve bu cihaza kaydedilen geçici kopya temizlendi.");
@@ -636,20 +463,12 @@
     form.addEventListener("input", handleFormInput);
     form.addEventListener("change", handleFormInput);
 
-    document.querySelectorAll("[data-mode]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        setOutputMode(button.dataset.mode, true);
-        render();
-        if (validateForm({ focus: true })) {
-          previewPanel.scrollIntoView({ behavior: "smooth", block: "start" });
-        }
-      });
-    });
-
-    document.querySelectorAll("[data-preview-mode]").forEach(function (button) {
-      button.addEventListener("click", function () {
-        setOutputMode(button.dataset.previewMode, false);
-      });
+    document.getElementById("generate-button").addEventListener("click", function () {
+      render();
+      if (validateForm({ focus: true })) {
+        previewPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+        setStatus("Türkçe ve Almanca iki sayfalı belge hazır.");
+      }
     });
 
     document.getElementById("preview-button").addEventListener("click", function () {
@@ -686,16 +505,6 @@
       pendingConfirmation = null;
     });
 
-    document.getElementById("logo-upload").addEventListener("change", function (event) {
-      handleUpload(event, "logo");
-    });
-    document.getElementById("signature-upload").addEventListener("change", function (event) {
-      handleUpload(event, "signature");
-    });
-    document.getElementById("stamp-upload").addEventListener("change", function (event) {
-      handleUpload(event, "stamp");
-    });
-
     window.addEventListener("resize", scalePreview);
     window.addEventListener("beforeprint", render);
     window.addEventListener("afterprint", function () {
@@ -706,12 +515,10 @@
 
   function initialize() {
     setStartupDefaults();
-    initializeAssetFallbacks();
     initializeEvents();
     var restored = restoreSavedState();
     updateDurationField();
     render();
-    setOutputMode("tr", false);
     requestAnimationFrame(scalePreview);
     if (restored) {
       setStatus("Bu cihazda geçici olarak hatırlanan form geri yüklendi.");

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
-<body data-output-mode="tr">
+<body data-output-mode="both">
   <a class="skip-link" href="#certificate-form">Forma geç</a>
   <a class="skip-link" href="#document-preview">Belge önizlemesine geç</a>
 
@@ -106,31 +106,10 @@
           </div>
           <small id="date-error" class="field-error field-error--row"></small>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label for="course-duration">Kurs süresi</label>
-              <input id="course-duration" name="courseDuration" type="text" readonly placeholder="Tarihlerden hesaplanır">
-            </div>
-            <div class="field-group">
-              <label for="lesson-unit">Bir ders birimi</label>
-              <select id="lesson-unit" name="lessonUnit">
-                <option value="45">45 dakika</option>
-                <option value="60">60 dakika</option>
-              </select>
-            </div>
+          <div class="field-group">
+            <label for="course-duration">Kurs süresi</label>
+            <input id="course-duration" name="courseDuration" type="text" readonly placeholder="Tarihlerden hesaplanır">
           </div>
-
-          <div class="field-row">
-            <div class="field-group">
-              <label for="total-hours">Toplam ders saati</label>
-              <input id="total-hours" name="totalHours" type="number" min="0" step="1" inputmode="numeric" placeholder="Örn. 160" aria-describedby="hours-error">
-            </div>
-            <div class="field-group">
-              <label for="attended-hours">Katıldığı ders saati <span class="optional">İsteğe bağlı</span></label>
-              <input id="attended-hours" name="attendedHours" type="number" min="0" step="1" inputmode="numeric" placeholder="Örn. 144" aria-describedby="hours-error">
-            </div>
-          </div>
-          <small id="hours-error" class="field-error field-error--row"></small>
 
           <div class="field-group">
             <label class="field-label">Ders günleri</label>
@@ -142,17 +121,6 @@
               <label class="check-choice"><input type="checkbox" name="lessonDays" value="friday" checked><span>Cum</span></label>
               <label class="check-choice"><input type="checkbox" name="lessonDays" value="saturday"><span>Cts</span></label>
               <label class="check-choice"><input type="checkbox" name="lessonDays" value="sunday"><span>Paz</span></label>
-            </div>
-          </div>
-
-          <div class="field-row">
-            <div class="field-group">
-              <label for="lesson-start-time">Ders başlangıç saati</label>
-              <input id="lesson-start-time" name="lessonStartTime" type="time" value="18:30">
-            </div>
-            <div class="field-group">
-              <label for="lesson-end-time">Ders bitiş saati</label>
-              <input id="lesson-end-time" name="lessonEndTime" type="time" value="21:30">
             </div>
           </div>
 
@@ -205,31 +173,8 @@
           </div>
         </fieldset>
 
-        <fieldset class="form-section">
-          <legend><span>04</span> Kurumsal Görseller</legend>
-          <p class="section-note">PNG, JPG veya WebP dosyaları yalnızca bu oturumda kullanılır.</p>
-
-          <div class="upload-list">
-            <div class="upload-control">
-              <div><strong>Logo</strong><small id="logo-file-name">assets/logo.png aranır</small></div>
-              <label class="file-button" for="logo-upload">Logo yükle</label>
-              <input id="logo-upload" class="visually-hidden" name="logoUpload" type="file" accept="image/png,image/jpeg,image/webp">
-            </div>
-            <div class="upload-control">
-              <div><strong>İmza</strong><small id="signature-file-name">assets/imza.png aranır</small></div>
-              <label class="file-button" for="signature-upload">İmza yükle</label>
-              <input id="signature-upload" class="visually-hidden" name="signatureUpload" type="file" accept="image/png,image/jpeg,image/webp">
-            </div>
-            <div class="upload-control">
-              <div><strong>Kaşe</strong><small id="stamp-file-name">assets/kase.png aranır</small></div>
-              <label class="file-button" for="stamp-upload">Kaşe yükle</label>
-              <input id="stamp-upload" class="visually-hidden" name="stampUpload" type="file" accept="image/png,image/jpeg,image/webp">
-            </div>
-          </div>
-        </fieldset>
-
         <fieldset class="form-section output-section">
-          <legend><span>05</span> Çıktı</legend>
+          <legend><span>04</span> Çıktı</legend>
 
           <label class="remember-choice">
             <input id="remember-form" name="rememberForm" type="checkbox">
@@ -237,9 +182,7 @@
           </label>
 
           <div class="output-actions" aria-label="Belge çıktı seçenekleri">
-            <button class="button button--primary" type="button" data-mode="de">Almanca belge oluştur</button>
-            <button class="button button--secondary" type="button" data-mode="tr">Türkçe belge oluştur</button>
-            <button class="button button--secondary" type="button" data-mode="both">TR + DE oluştur</button>
+            <button class="button button--primary" id="generate-button" type="button">TR + DE belge oluştur</button>
             <button class="button button--quiet" id="preview-button" type="button">Önizle</button>
             <button class="button button--print" id="print-button" type="button">PDF / Yazdır</button>
           </div>
@@ -257,13 +200,9 @@
       <div class="preview-toolbar">
         <div>
           <p class="eyebrow">CANLI A4 ÖNİZLEME</p>
-          <h2 id="preview-title">Türkçe belge</h2>
+          <h2 id="preview-title">Türkçe + Almanca belge</h2>
         </div>
-        <div class="language-switcher" role="group" aria-label="Önizleme dili">
-          <button type="button" data-preview-mode="tr" aria-pressed="true">TR</button>
-          <button type="button" data-preview-mode="de" aria-pressed="false">DE</button>
-          <button type="button" data-preview-mode="both" aria-pressed="false">TR + DE</button>
-        </div>
+        <span class="page-count">2 SAYFA · TR + DE</span>
       </div>
 
       <div class="document-stage" id="document-stage">
@@ -275,7 +214,6 @@
             <div class="document-content">
               <header class="document-header">
                 <div class="document-logo">
-                  <img data-asset="logo" src="assets/logo.png" alt="AYDA Dil Akademisi logosu">
                   <div class="logo-fallback"><strong>AYDA</strong><span>DİL AKADEMİSİ</span></div>
                 </div>
                 <address class="document-contact">
@@ -318,10 +256,7 @@
                 <div><dt>Kurs Seviyesi</dt><dd data-value="level">A1</dd></div>
                 <div><dt>Kurs Tarihleri</dt><dd data-value="courseDatesTr">—</dd></div>
                 <div><dt>Kurs Süresi</dt><dd data-value="courseDurationTr">—</dd></div>
-                <div><dt>Toplam Ders Saati</dt><dd data-value="totalHoursTr">—</dd></div>
-                <div data-row="attendedHours"><dt>Katıldığı Ders Saati</dt><dd data-value="attendedHoursTr">—</dd></div>
                 <div><dt>Ders Günleri</dt><dd data-value="lessonDaysTr">—</dd></div>
-                <div><dt>Ders Saatleri</dt><dd data-value="lessonTimesTr">—</dd></div>
                 <div><dt>Eğitim Şekli</dt><dd data-value="educationTypeTr">Canlı Online</dd></div>
                 <div><dt>Kurs Durumu</dt><dd data-value="courseStatusTr">Devam ediyor</dd></div>
               </dl>
@@ -331,9 +266,6 @@
               <section class="signature-grid" aria-label="Onay bilgileri">
                 <div class="signature-cell signature-cell--person">
                   <span>Yetkili / İmza</span>
-                  <div class="asset-area signature-area">
-                    <img data-asset="signature" src="assets/imza.png" alt="Yetkili imzası">
-                  </div>
                   <strong data-value="authorizedName">Yetkili Adı Soyadı</strong>
                   <small data-value="authorizedTitleTr">Kurs Yönetimi</small>
                 </div>
@@ -343,10 +275,7 @@
                 </div>
                 <div class="signature-cell">
                   <span>Kurum Kaşesi</span>
-                  <div class="asset-area stamp-area">
-                    <img data-asset="stamp" src="assets/kase.png" alt="AYDA Dil Akademisi kaşesi">
-                    <small class="asset-placeholder">KAŞE</small>
-                  </div>
+                  <div class="stamp-area"><small class="asset-placeholder">KAŞE</small></div>
                 </div>
               </section>
 
@@ -358,7 +287,7 @@
           </article>
         </div>
 
-        <div class="page-shell" data-page="de" hidden>
+        <div class="page-shell" data-page="de">
           <article class="document-page" lang="de" aria-label="Deutsche Teilnahmebestätigung">
             <div class="document-rail" aria-hidden="true"></div>
             <div class="document-accent" aria-hidden="true"></div>
@@ -366,7 +295,6 @@
             <div class="document-content">
               <header class="document-header">
                 <div class="document-logo">
-                  <img data-asset="logo" src="assets/logo.png" alt="Logo der AYDA Dil Akademisi">
                   <div class="logo-fallback"><strong>AYDA</strong><span>DİL AKADEMİSİ</span></div>
                 </div>
                 <address class="document-contact">
@@ -409,10 +337,7 @@
                 <div><dt>Kursniveau</dt><dd data-value="level">A1</dd></div>
                 <div><dt>Kurszeitraum</dt><dd data-value="courseDatesDe">—</dd></div>
                 <div><dt>Kursdauer</dt><dd data-value="courseDurationDe">—</dd></div>
-                <div><dt>Gesamtumfang</dt><dd data-value="totalHoursDe">—</dd></div>
-                <div data-row="attendedHours"><dt>Teilgenommene Unterrichtsstunden</dt><dd data-value="attendedHoursDe">—</dd></div>
                 <div><dt>Unterrichtstage</dt><dd data-value="lessonDaysDe">—</dd></div>
-                <div><dt>Unterrichtszeiten</dt><dd data-value="lessonTimesDe">—</dd></div>
                 <div><dt>Unterrichtsform</dt><dd data-value="educationTypeDe">Live-Online-Unterricht</dd></div>
                 <div><dt>Kursstatus</dt><dd data-value="courseStatusDe">Laufender Kurs</dd></div>
               </dl>
@@ -422,9 +347,6 @@
               <section class="signature-grid" aria-label="Bestätigungsangaben">
                 <div class="signature-cell signature-cell--person">
                   <span>Bevollmächtigte Person / Unterschrift</span>
-                  <div class="asset-area signature-area">
-                    <img data-asset="signature" src="assets/imza.png" alt="Unterschrift der bevollmächtigten Person">
-                  </div>
                   <strong data-value="authorizedName">Vor- und Nachname</strong>
                   <small data-value="authorizedTitleDe">Kursleitung</small>
                 </div>
@@ -434,10 +356,7 @@
                 </div>
                 <div class="signature-cell">
                   <span>Institutsstempel</span>
-                  <div class="asset-area stamp-area">
-                    <img data-asset="stamp" src="assets/kase.png" alt="Stempel der AYDA Dil Akademisi">
-                    <small class="asset-placeholder">STEMPEL</small>
-                  </div>
+                  <div class="stamp-area"><small class="asset-placeholder">STEMPEL</small></div>
                 </div>
               </section>
 
