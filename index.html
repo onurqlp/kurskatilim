@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AYDA Dil Akademisi için tarayıcı içinde çalışan kursa katılım belgesi oluşturucu.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#10233f">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>AYDA Dil Akademisi | Kursa Katılım Belgesi</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-output-mode="tr">
+  <a class="skip-link" href="#certificate-form">Forma geç</a>
+  <a class="skip-link" href="#document-preview">Belge önizlemesine geç</a>
+
+  <header class="app-header">
+    <div class="app-header__brand" aria-label="AYDA Dil Akademisi">
+      <span class="app-header__mark" aria-hidden="true">A</span>
+      <span>
+        <strong>AYDA Dil Akademisi</strong>
+        <small>Kursa Katılım Belgesi Oluşturucu</small>
+      </span>
+    </div>
+    <p class="privacy-note"><span aria-hidden="true">●</span> Veriler yalnızca bu tarayıcıda işlenir</p>
+  </header>
+
+  <main class="app-layout">
+    <aside class="control-panel" aria-label="Belge bilgileri">
+      <div class="panel-intro">
+        <p class="eyebrow">BELGE HAZIRLAMA</p>
+        <h1>Kurs bilgilerini girin</h1>
+        <p>Alanları doldururken A4 belge önizlemesi otomatik güncellenir.</p>
+      </div>
+
+      <form id="certificate-form" novalidate autocomplete="off">
+        <div id="validation-summary" class="validation-summary" role="alert" tabindex="-1" hidden></div>
+
+        <fieldset class="form-section">
+          <legend><span>01</span> Kursiyer</legend>
+
+          <div class="field-group">
+            <label class="field-label">Hitap</label>
+            <div class="choice-row choice-row--three" role="radiogroup" aria-label="Hitap">
+              <label class="choice"><input type="radio" name="salutation" value="Herr" checked><span>Herr</span></label>
+              <label class="choice"><input type="radio" name="salutation" value="Frau"><span>Frau</span></label>
+              <label class="choice"><input type="radio" name="salutation" value="Sayın"><span>Sayın</span></label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="full-name">Ad Soyad <span class="required" aria-hidden="true">*</span></label>
+            <input id="full-name" name="fullName" type="text" required maxlength="100" placeholder="Örn. Ayşe Yılmaz" aria-describedby="full-name-error">
+            <small id="full-name-error" class="field-error"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="tc-number">T.C. Kimlik No</label>
+            <input id="tc-number" name="tcNumber" type="text" inputmode="numeric" maxlength="11" pattern="[0-9]{11}" placeholder="11 haneli" aria-describedby="tc-number-hint tc-number-error">
+            <small id="tc-number-hint" class="field-hint">Yalnızca rakam girin.</small>
+            <small id="tc-number-error" class="field-error"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="address">Açık Adres</label>
+            <textarea id="address" name="address" rows="3" maxlength="350" placeholder="Kursiyerin açık adresi"></textarea>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend><span>02</span> Kurs</legend>
+
+          <div class="field-group">
+            <label class="field-label">Kurs seviyesi <span class="required" aria-hidden="true">*</span></label>
+            <div class="choice-row choice-row--levels" role="radiogroup" aria-label="Kurs seviyesi" aria-describedby="level-error">
+              <label class="choice"><input type="radio" name="level" value="A1" checked><span>A1</span></label>
+              <label class="choice"><input type="radio" name="level" value="A2"><span>A2</span></label>
+              <label class="choice"><input type="radio" name="level" value="B1"><span>B1</span></label>
+              <label class="choice"><input type="radio" name="level" value="B2"><span>B2</span></label>
+              <label class="choice"><input type="radio" name="level" value="C1"><span>C1</span></label>
+              <label class="choice"><input type="radio" name="level" value="C2"><span>C2</span></label>
+            </div>
+            <small id="level-error" class="field-error"></small>
+          </div>
+
+          <div class="field-group">
+            <label for="course-name-tr">Kurs adı Türkçe</label>
+            <input id="course-name-tr" name="courseNameTr" type="text" maxlength="160" value="Yabancı Dil Olarak Almanca – A1 Düzeyi">
+          </div>
+
+          <div class="field-group">
+            <label for="course-name-de">Kurs adı Almanca</label>
+            <input id="course-name-de" name="courseNameDe" type="text" maxlength="160" value="Deutsch als Fremdsprache – Niveau A1">
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="start-date">Başlangıç tarihi</label>
+              <input id="start-date" name="startDate" type="date" aria-describedby="date-error">
+            </div>
+            <div class="field-group">
+              <label for="end-date">Bitiş tarihi</label>
+              <input id="end-date" name="endDate" type="date" aria-describedby="date-error">
+            </div>
+          </div>
+          <small id="date-error" class="field-error field-error--row"></small>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="course-duration">Kurs süresi</label>
+              <input id="course-duration" name="courseDuration" type="text" readonly placeholder="Tarihlerden hesaplanır">
+            </div>
+            <div class="field-group">
+              <label for="lesson-unit">Bir ders birimi</label>
+              <select id="lesson-unit" name="lessonUnit">
+                <option value="45">45 dakika</option>
+                <option value="60">60 dakika</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="total-hours">Toplam ders saati</label>
+              <input id="total-hours" name="totalHours" type="number" min="0" step="1" inputmode="numeric" placeholder="Örn. 160" aria-describedby="hours-error">
+            </div>
+            <div class="field-group">
+              <label for="attended-hours">Katıldığı ders saati <span class="optional">İsteğe bağlı</span></label>
+              <input id="attended-hours" name="attendedHours" type="number" min="0" step="1" inputmode="numeric" placeholder="Örn. 144" aria-describedby="hours-error">
+            </div>
+          </div>
+          <small id="hours-error" class="field-error field-error--row"></small>
+
+          <div class="field-group">
+            <label class="field-label">Ders günleri</label>
+            <div class="day-grid">
+              <label class="check-choice"><input type="checkbox" name="lessonDays" value="monday" checked><span>Pzt</span></label>
+              <label class="check-choice"><input type="checkbox" name="lessonDays" value="tuesday"><span>Sal</span></label>
+              <label class="check-choice"><input type="checkbox" name="lessonDays" value="wednesday" checked><span>Çar</span></label>
+              <label class="check-choice"><input type="checkbox" name="lessonDays" value="thursday"><span>Per</span></label>
+              <label class="check-choice"><input type="checkbox" name="lessonDays" value="friday" checked><span>Cum</span></label>
+              <label class="check-choice"><input type="checkbox" name="lessonDays" value="saturday"><span>Cts</span></label>
+              <label class="check-choice"><input type="checkbox" name="lessonDays" value="sunday"><span>Paz</span></label>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="lesson-start-time">Ders başlangıç saati</label>
+              <input id="lesson-start-time" name="lessonStartTime" type="time" value="18:30">
+            </div>
+            <div class="field-group">
+              <label for="lesson-end-time">Ders bitiş saati</label>
+              <input id="lesson-end-time" name="lessonEndTime" type="time" value="21:30">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="education-type">Eğitim şekli</label>
+            <select id="education-type" name="educationType">
+              <option value="online">Canlı Online</option>
+              <option value="inPerson">Yüz Yüze</option>
+              <option value="hybrid">Hibrit</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Kurs durumu</label>
+            <div class="choice-row choice-row--two" role="radiogroup" aria-label="Kurs durumu">
+              <label class="choice"><input type="radio" name="courseStatus" value="ongoing" checked><span>Devam ediyor</span></label>
+              <label class="choice"><input type="radio" name="courseStatus" value="completed"><span>Tamamlandı</span></label>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend><span>03</span> Belge</legend>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="document-number">Belge numarası</label>
+              <input id="document-number" name="documentNumber" type="text" maxlength="50">
+            </div>
+            <div class="field-group">
+              <label for="issue-date">Düzenlenme tarihi</label>
+              <input id="issue-date" name="issueDate" type="date">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="authorized-name">Yetkili adı soyadı</label>
+            <input id="authorized-name" name="authorizedName" type="text" maxlength="100" placeholder="Ad Soyad">
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="authorized-title-tr">Yetkili görevi Türkçe</label>
+              <input id="authorized-title-tr" name="authorizedTitleTr" type="text" maxlength="80" value="Kurs Yönetimi">
+            </div>
+            <div class="field-group">
+              <label for="authorized-title-de">Yetkili görevi Almanca</label>
+              <input id="authorized-title-de" name="authorizedTitleDe" type="text" maxlength="80" value="Kursleitung">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend><span>04</span> Kurumsal Görseller</legend>
+          <p class="section-note">PNG, JPG veya WebP dosyaları yalnızca bu oturumda kullanılır.</p>
+
+          <div class="upload-list">
+            <div class="upload-control">
+              <div><strong>Logo</strong><small id="logo-file-name">assets/logo.png aranır</small></div>
+              <label class="file-button" for="logo-upload">Logo yükle</label>
+              <input id="logo-upload" class="visually-hidden" name="logoUpload" type="file" accept="image/png,image/jpeg,image/webp">
+            </div>
+            <div class="upload-control">
+              <div><strong>İmza</strong><small id="signature-file-name">assets/imza.png aranır</small></div>
+              <label class="file-button" for="signature-upload">İmza yükle</label>
+              <input id="signature-upload" class="visually-hidden" name="signatureUpload" type="file" accept="image/png,image/jpeg,image/webp">
+            </div>
+            <div class="upload-control">
+              <div><strong>Kaşe</strong><small id="stamp-file-name">assets/kase.png aranır</small></div>
+              <label class="file-button" for="stamp-upload">Kaşe yükle</label>
+              <input id="stamp-upload" class="visually-hidden" name="stampUpload" type="file" accept="image/png,image/jpeg,image/webp">
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section output-section">
+          <legend><span>05</span> Çıktı</legend>
+
+          <label class="remember-choice">
+            <input id="remember-form" name="rememberForm" type="checkbox">
+            <span><strong>Bu formu bu cihazda geçici olarak hatırla</strong><small>Seçerseniz bilgiler yalnızca bu tarayıcının yerel belleğinde saklanır.</small></span>
+          </label>
+
+          <div class="output-actions" aria-label="Belge çıktı seçenekleri">
+            <button class="button button--primary" type="button" data-mode="de">Almanca belge oluştur</button>
+            <button class="button button--secondary" type="button" data-mode="tr">Türkçe belge oluştur</button>
+            <button class="button button--secondary" type="button" data-mode="both">TR + DE oluştur</button>
+            <button class="button button--quiet" id="preview-button" type="button">Önizle</button>
+            <button class="button button--print" id="print-button" type="button">PDF / Yazdır</button>
+          </div>
+
+          <div class="reset-actions">
+            <button class="text-button" id="reset-document-button" type="button">Belgeyi sıfırla</button>
+            <button class="text-button text-button--danger" id="clear-form-button" type="button">Formu temizle</button>
+          </div>
+          <p id="app-status" class="app-status" role="status" aria-live="polite"></p>
+        </fieldset>
+      </form>
+    </aside>
+
+    <section class="preview-panel" id="document-preview" aria-labelledby="preview-title">
+      <div class="preview-toolbar">
+        <div>
+          <p class="eyebrow">CANLI A4 ÖNİZLEME</p>
+          <h2 id="preview-title">Türkçe belge</h2>
+        </div>
+        <div class="language-switcher" role="group" aria-label="Önizleme dili">
+          <button type="button" data-preview-mode="tr" aria-pressed="true">TR</button>
+          <button type="button" data-preview-mode="de" aria-pressed="false">DE</button>
+          <button type="button" data-preview-mode="both" aria-pressed="false">TR + DE</button>
+        </div>
+      </div>
+
+      <div class="document-stage" id="document-stage">
+        <div class="page-shell" data-page="tr">
+          <article class="document-page" lang="tr" aria-label="Türkçe kursa katılım belgesi">
+            <div class="document-rail" aria-hidden="true"></div>
+            <div class="document-accent" aria-hidden="true"></div>
+            <div class="watermark" aria-hidden="true">AYDA</div>
+            <div class="document-content">
+              <header class="document-header">
+                <div class="document-logo">
+                  <img data-asset="logo" src="assets/logo.png" alt="AYDA Dil Akademisi logosu">
+                  <div class="logo-fallback"><strong>AYDA</strong><span>DİL AKADEMİSİ</span></div>
+                </div>
+                <address class="document-contact">
+                  <strong>AYDA Dil Akademisi</strong>
+                  <span>Kızılay Mah. Necatibey Cad. 17/7</span>
+                  <span>Çankaya / Ankara</span>
+                  <span><b>Tel:</b> 0312 911 25 03</span>
+                  <span><b>Mobil:</b> 0540 911 25 03 · 0540 912 25 03</span>
+                  <span>www.aydadil.com</span>
+                </address>
+              </header>
+
+              <div class="document-heading">
+                <p class="document-kicker">RESMÎ KURS KATILIM BELGESİ</p>
+                <h1>KURSA KATILIM BELGESİ</h1>
+                <p>Almanca eğitim programına katılım teyidi</p>
+              </div>
+
+              <div class="document-meta">
+                <span><b>Belge No</b><span data-value="documentNumber">—</span></span>
+                <span><b>Düzenlenme Tarihi</b><span data-value="issueDateTr">—</span></span>
+              </div>
+
+              <section class="participant-block">
+                <p>Kursiyer</p>
+                <h2 data-value="fullName">AD SOYAD</h2>
+              </section>
+
+              <p class="document-statement">İşbu belge, <strong data-value="fullName">AD SOYAD</strong> adlı kursiyerin AYDA Dil Akademisi tarafından yürütülen aşağıda bilgileri belirtilen Almanca eğitim programına katıldığını teyit etmek amacıyla düzenlenmiştir.</p>
+
+              <section class="course-highlight">
+                <span>KURS PROGRAMI</span>
+                <strong data-value="courseNameTr">Yabancı Dil Olarak Almanca – A1 Düzeyi</strong>
+              </section>
+
+              <dl class="detail-list">
+                <div><dt>Ad Soyad</dt><dd data-value="fullName">—</dd></div>
+                <div data-row="tcNumber"><dt>T.C. Kimlik No</dt><dd data-value="tcNumber">—</dd></div>
+                <div data-row="address"><dt>Açık Adres</dt><dd class="multiline" data-value="address">—</dd></div>
+                <div><dt>Kurs Seviyesi</dt><dd data-value="level">A1</dd></div>
+                <div><dt>Kurs Tarihleri</dt><dd data-value="courseDatesTr">—</dd></div>
+                <div><dt>Kurs Süresi</dt><dd data-value="courseDurationTr">—</dd></div>
+                <div><dt>Toplam Ders Saati</dt><dd data-value="totalHoursTr">—</dd></div>
+                <div data-row="attendedHours"><dt>Katıldığı Ders Saati</dt><dd data-value="attendedHoursTr">—</dd></div>
+                <div><dt>Ders Günleri</dt><dd data-value="lessonDaysTr">—</dd></div>
+                <div><dt>Ders Saatleri</dt><dd data-value="lessonTimesTr">—</dd></div>
+                <div><dt>Eğitim Şekli</dt><dd data-value="educationTypeTr">Canlı Online</dd></div>
+                <div><dt>Kurs Durumu</dt><dd data-value="courseStatusTr">Devam ediyor</dd></div>
+              </dl>
+
+              <p class="document-closing">Bu belge, ilgilinin talebi üzerine ilgili resmî makamlara ibraz edilmek üzere düzenlenmiştir.</p>
+
+              <section class="signature-grid" aria-label="Onay bilgileri">
+                <div class="signature-cell signature-cell--person">
+                  <span>Yetkili / İmza</span>
+                  <div class="asset-area signature-area">
+                    <img data-asset="signature" src="assets/imza.png" alt="Yetkili imzası">
+                  </div>
+                  <strong data-value="authorizedName">Yetkili Adı Soyadı</strong>
+                  <small data-value="authorizedTitleTr">Kurs Yönetimi</small>
+                </div>
+                <div class="signature-cell">
+                  <span>Tarih</span>
+                  <div class="date-sign" data-value="issueDateTr">—</div>
+                </div>
+                <div class="signature-cell">
+                  <span>Kurum Kaşesi</span>
+                  <div class="asset-area stamp-area">
+                    <img data-asset="stamp" src="assets/kase.png" alt="AYDA Dil Akademisi kaşesi">
+                    <small class="asset-placeholder">KAŞE</small>
+                  </div>
+                </div>
+              </section>
+
+              <footer class="document-footer">
+                <p>Bu belge kurs katılımını teyit eder; resmî dil sınavı sertifikası değildir.</p>
+                <div><strong>AYDA Dil Akademisi</strong><span>Kızılay Mah. Necatibey Cad. 17/7 Çankaya / Ankara</span><span>0312 911 25 03 · 0540 911 25 03 · 0540 912 25 03</span><span>www.aydadil.com</span></div>
+              </footer>
+            </div>
+          </article>
+        </div>
+
+        <div class="page-shell" data-page="de" hidden>
+          <article class="document-page" lang="de" aria-label="Deutsche Teilnahmebestätigung">
+            <div class="document-rail" aria-hidden="true"></div>
+            <div class="document-accent" aria-hidden="true"></div>
+            <div class="watermark" aria-hidden="true">AYDA</div>
+            <div class="document-content">
+              <header class="document-header">
+                <div class="document-logo">
+                  <img data-asset="logo" src="assets/logo.png" alt="Logo der AYDA Dil Akademisi">
+                  <div class="logo-fallback"><strong>AYDA</strong><span>DİL AKADEMİSİ</span></div>
+                </div>
+                <address class="document-contact">
+                  <strong>AYDA Dil Akademisi</strong>
+                  <span>Kızılay Mah. Necatibey Cad. 17/7</span>
+                  <span>Çankaya / Ankara · Türkei</span>
+                  <span><b>Tel.:</b> +90 312 911 25 03</span>
+                  <span><b>Mobil:</b> +90 540 911 25 03 · +90 540 912 25 03</span>
+                  <span>www.aydadil.com</span>
+                </address>
+              </header>
+
+              <div class="document-heading">
+                <p class="document-kicker">OFFIZIELLE KURSBESCHEINIGUNG</p>
+                <h1>TEILNAHMEBESTÄTIGUNG</h1>
+                <p>Bestätigung über die Teilnahme an einem Deutschkurs</p>
+              </div>
+
+              <div class="document-meta">
+                <span><b>Dokument-Nr.</b><span data-value="documentNumber">—</span></span>
+                <span><b>Ausstellungsdatum</b><span data-value="issueDateDe">—</span></span>
+              </div>
+
+              <section class="participant-block">
+                <p>Kursteilnehmer/in</p>
+                <h2 data-value="fullName">VOR- UND NACHNAME</h2>
+              </section>
+
+              <p class="document-statement">Hiermit wird bestätigt, dass <strong><span data-value="salutationDe">Herr</span> <span data-value="fullName">VOR- UND NACHNAME</span></strong> an dem nachstehend aufgeführten Deutschkurs der AYDA Dil Akademisi teilgenommen hat.</p>
+
+              <section class="course-highlight">
+                <span>DEUTSCHKURS</span>
+                <strong data-value="courseNameDe">Deutsch als Fremdsprache – Niveau A1</strong>
+              </section>
+
+              <dl class="detail-list">
+                <div><dt>Vor- und Nachname</dt><dd data-value="fullName">—</dd></div>
+                <div data-row="tcNumber"><dt>Türkische Identitätsnummer</dt><dd data-value="tcNumber">—</dd></div>
+                <div data-row="address"><dt>Wohnanschrift</dt><dd class="multiline" data-value="address">—</dd></div>
+                <div><dt>Kursniveau</dt><dd data-value="level">A1</dd></div>
+                <div><dt>Kurszeitraum</dt><dd data-value="courseDatesDe">—</dd></div>
+                <div><dt>Kursdauer</dt><dd data-value="courseDurationDe">—</dd></div>
+                <div><dt>Gesamtumfang</dt><dd data-value="totalHoursDe">—</dd></div>
+                <div data-row="attendedHours"><dt>Teilgenommene Unterrichtsstunden</dt><dd data-value="attendedHoursDe">—</dd></div>
+                <div><dt>Unterrichtstage</dt><dd data-value="lessonDaysDe">—</dd></div>
+                <div><dt>Unterrichtszeiten</dt><dd data-value="lessonTimesDe">—</dd></div>
+                <div><dt>Unterrichtsform</dt><dd data-value="educationTypeDe">Live-Online-Unterricht</dd></div>
+                <div><dt>Kursstatus</dt><dd data-value="courseStatusDe">Laufender Kurs</dd></div>
+              </dl>
+
+              <p class="document-closing">Diese Bescheinigung wurde auf Wunsch der betreffenden Person zur Vorlage bei den zuständigen Behörden ausgestellt.</p>
+
+              <section class="signature-grid" aria-label="Bestätigungsangaben">
+                <div class="signature-cell signature-cell--person">
+                  <span>Bevollmächtigte Person / Unterschrift</span>
+                  <div class="asset-area signature-area">
+                    <img data-asset="signature" src="assets/imza.png" alt="Unterschrift der bevollmächtigten Person">
+                  </div>
+                  <strong data-value="authorizedName">Vor- und Nachname</strong>
+                  <small data-value="authorizedTitleDe">Kursleitung</small>
+                </div>
+                <div class="signature-cell">
+                  <span>Datum</span>
+                  <div class="date-sign" data-value="issueDateDe">—</div>
+                </div>
+                <div class="signature-cell">
+                  <span>Institutsstempel</span>
+                  <div class="asset-area stamp-area">
+                    <img data-asset="stamp" src="assets/kase.png" alt="Stempel der AYDA Dil Akademisi">
+                    <small class="asset-placeholder">STEMPEL</small>
+                  </div>
+                </div>
+              </section>
+
+              <footer class="document-footer">
+                <p>Diese Bescheinigung bestätigt ausschließlich die Kursteilnahme und stellt kein offizielles Sprachprüfungszertifikat dar.</p>
+                <div><strong>AYDA Dil Akademisi</strong><span>Kızılay Mah. Necatibey Cad. 17/7 Çankaya / Ankara · Türkei</span><span>+90 312 911 25 03 · +90 540 911 25 03 · +90 540 912 25 03</span><span>www.aydadil.com</span></div>
+              </footer>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <p class="eyebrow">ONAY</p>
+      <h2 id="confirm-title">Form temizlensin mi?</h2>
+      <p id="confirm-message">Girilen bilgiler bu tarayıcı oturumundan kaldırılacaktır.</p>
+      <div class="dialog-actions">
+        <button class="button button--quiet" value="cancel">Vazgeç</button>
+        <button class="button button--danger" id="confirm-action" value="confirm">Temizle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-message">Bu belge oluşturucunun çalışması için tarayıcınızda JavaScript etkin olmalıdır.</div>
+  </noscript>
+</body>
+</html>
