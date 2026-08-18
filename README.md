@@ -16,10 +16,11 @@ PDF için haricî bir kütüphane kullanılmaz. Tarayıcının yazdırma pencere
 ## Kullanım
 
 1. index.html dosyasını modern bir tarayıcıda açın.
-2. Kursiyer, kurs ve belge alanlarını doldurun.
-3. TR + DE belge oluştur düğmesine basın.
-4. PDF / Yazdır düğmesine basın.
-5. Açılan yazdırma penceresinde yazıcıyı seçin veya hedef olarak “PDF olarak kaydet” seçeneğini kullanın.
+2. Gerekirse “Öğrenciden bilgi iste” alanındaki hazır mesajı kopyalayıp öğrenciye gönderin.
+3. Kursiyer, kurs ve belge alanlarını doldurun. Birden fazla seviye ve özel ders birlikte seçilebilir.
+4. TR + DE belge oluştur düğmesine basın.
+5. PDF / Yazdır düğmesine basın.
+6. Açılan yazdırma penceresinde yazıcıyı seçin veya hedef olarak “PDF olarak kaydet” seçeneğini kullanın.
 
 Her çıktı daima iki A4 sayfadan oluşur: ilk sayfa Türkçe, ikinci sayfa Almancadır. Doğru renkler için tarayıcının yazdırma ayarlarında “Arka plan grafikleri” seçeneğini etkinleştirin.
 
@@ -51,8 +52,12 @@ Ortak veya paylaşılan bir bilgisayarda hatırlama seçeneğini açmayın. İş
 ## Desteklenen davranışlar
 
 - Her zaman iki sayfalı Türkçe + Almanca çıktı
+- Düzenlenebilir öğrenci bilgi talebi ve tek tıkla kopyalama
 - Canlı A4 önizleme
-- A1–C2 seçimine göre iki dilde otomatik kurs adı
+- Aynı belgede birden fazla A1–C2 seviyesi seçimi
+- Bire bir özel ders seçeneği
+- Başlayacak kursa kayıtlı, devam ediyor ve tamamlandı durumları
+- Seviye ve özel ders seçimine göre iki dilde otomatik kurs adı
 - Tarihlerden otomatik hafta hesabı
 - Ders günlerinin Almancaya otomatik çevrilmesi
 - Canva düzenlemesi için boş imza ve kaşe alanları

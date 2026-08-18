@@ -22,6 +22,7 @@
   };
 
   var courseStatuses = {
+    registered: { tr: "Başlayacak kursa kayıtlı", de: "Für einen bevorstehenden Kurs angemeldet" },
     ongoing: { tr: "Devam ediyor", de: "Laufender Kurs" },
     completed: { tr: "Tamamlandı", de: "Kurs abgeschlossen" }
   };
@@ -52,14 +53,18 @@
     return "AYDA-" + new Date().getFullYear() + "-0001";
   }
 
-  function courseTitle(level, language) {
-    if (!level) {
-      return "";
-    }
+  function courseTitle(levels, privateLesson, language) {
+    var levelText = levels.join(" + ");
     if (language === "de") {
-      return "Deutsch als Fremdsprache – Niveau " + level;
+      if (privateLesson) {
+        return levelText ? "Deutsch-Einzelunterricht – Niveau " + levelText : "Deutsch-Einzelunterricht";
+      }
+      return levelText ? "Deutsch als Fremdsprache – Niveau " + levelText : "";
     }
-    return "Yabancı Dil Olarak Almanca – " + level + " Düzeyi";
+    if (privateLesson) {
+      return levelText ? "Bire Bir Özel Almanca Dersi – " + levelText + (levels.length > 1 ? " Düzeyleri" : " Düzeyi") : "Bire Bir Özel Almanca Dersi";
+    }
+    return levelText ? "Yabancı Dil Olarak Almanca – " + levelText + (levels.length > 1 ? " Düzeyleri" : " Düzeyi") : "";
   }
 
   function selectedValue(name) {
@@ -73,13 +78,50 @@
     });
   }
 
+  function selectedLevels() {
+    return Array.from(form.querySelectorAll('input[name="levels"]:checked')).map(function (input) {
+      return input.value;
+    });
+  }
+
+  function courseScopeText(levels, privateLesson, language) {
+    var levelText = levels.length ? levels.join(" + ") : "";
+    if (!privateLesson) {
+      return levelText || "—";
+    }
+    var privateText = language === "de" ? "Einzelunterricht" : "Özel ders";
+    return levelText ? levelText + " · " + privateText : privateText;
+  }
+
+  function statementText(state, language, fullName, salutation) {
+    if (language === "de") {
+      var namedPerson = (salutation ? salutation + " " : "") + fullName;
+      if (state.courseStatus === "registered") {
+        return "Hiermit wird bestätigt, dass " + namedPerson + " für den nachstehend aufgeführten, noch nicht begonnenen Deutschkurs der AYDA Dil Akademisi angemeldet ist.";
+      }
+      if (state.courseStatus === "ongoing") {
+        return "Hiermit wird bestätigt, dass " + namedPerson + " an dem nachstehend aufgeführten Deutschkurs der AYDA Dil Akademisi teilnimmt.";
+      }
+      return "Hiermit wird bestätigt, dass " + namedPerson + " an dem nachstehend aufgeführten Deutschkurs der AYDA Dil Akademisi teilgenommen hat.";
+    }
+
+    if (state.courseStatus === "registered") {
+      return "İşbu belge, " + fullName + " adlı kursiyerin AYDA Dil Akademisi tarafından yürütülecek aşağıda bilgileri belirtilen Almanca eğitim programına kayıtlı olduğunu teyit etmek amacıyla düzenlenmiştir.";
+    }
+    if (state.courseStatus === "ongoing") {
+      return "İşbu belge, " + fullName + " adlı kursiyerin AYDA Dil Akademisi tarafından yürütülen aşağıda bilgileri belirtilen Almanca eğitim programına devam etmekte olduğunu teyit etmek amacıyla düzenlenmiştir.";
+    }
+    return "İşbu belge, " + fullName + " adlı kursiyerin AYDA Dil Akademisi tarafından yürütülen aşağıda bilgileri belirtilen Almanca eğitim programına katıldığını teyit etmek amacıyla düzenlenmiştir.";
+  }
+
   function readState() {
     return {
       salutation: selectedValue("salutation"),
       fullName: form.elements.fullName.value.trim(),
       tcNumber: form.elements.tcNumber.value.trim(),
       address: form.elements.address.value.trim(),
-      level: selectedValue("level"),
+      levels: selectedLevels(),
+      privateLesson: form.elements.privateLesson.checked,
       courseNameTr: form.elements.courseNameTr.value.trim(),
       courseNameDe: form.elements.courseNameDe.value.trim(),
       startDate: form.elements.startDate.value,
@@ -175,7 +217,7 @@
     var weeks = calculateWeeks(state.startDate, state.endDate);
     var fullNameFallback = isGerman ? "VOR- UND NACHNAME" : "AD SOYAD";
     var authorizedFallback = isGerman ? "Vor- und Nachname" : "Yetkili Adı Soyadı";
-    var title = isGerman ? (state.courseNameDe || courseTitle(state.level, "de")) : (state.courseNameTr || courseTitle(state.level, "tr"));
+    var title = isGerman ? (state.courseNameDe || courseTitle(state.levels, state.privateLesson, "de")) : (state.courseNameTr || courseTitle(state.levels, state.privateLesson, "tr"));
     var salutation = state.salutation === "Herr" || state.salutation === "Frau" ? state.salutation : "";
     var issueLocale = isGerman ? "de-DE" : "tr-TR";
     var issueKey = isGerman ? "issueDateDe" : "issueDateTr";
@@ -183,13 +225,15 @@
     setPageValue(page, "fullName", state.fullName || fullNameFallback);
     setPageValue(page, "tcNumber", state.tcNumber || "—");
     setPageValue(page, "address", state.address || "—");
-    setPageValue(page, "level", state.level || "—");
+    setPageValue(page, "level", courseScopeText(state.levels, state.privateLesson, isGerman ? "de" : "tr"));
     setPageValue(page, "documentNumber", state.documentNumber || "—");
     setPageValue(page, issueKey, formatDate(state.issueDate, issueLocale));
     setPageValue(page, "authorizedName", state.authorizedName || authorizedFallback);
 
     if (isGerman) {
       setPageValue(page, "salutationDe", salutation);
+      setPageValue(page, "statementDe", statementText(state, "de", state.fullName || fullNameFallback, salutation));
+      setPageValue(page, "footnoteDe", state.courseStatus === "registered" ? "Diese Bescheinigung bestätigt ausschließlich die Kursanmeldung und stellt kein offizielles Sprachprüfungszertifikat dar." : "Diese Bescheinigung bestätigt ausschließlich die Kursteilnahme und stellt kein offizielles Sprachprüfungszertifikat dar.");
       setPageValue(page, "courseNameDe", title || "Deutsch als Fremdsprache");
       setPageValue(page, "courseDatesDe", formatDateRange(state, "de"));
       setPageValue(page, "courseDurationDe", courseDurationText(weeks, "de"));
@@ -198,6 +242,8 @@
       setPageValue(page, "courseStatusDe", courseStatuses[state.courseStatus] ? courseStatuses[state.courseStatus].de : "—");
       setPageValue(page, "authorizedTitleDe", state.authorizedTitleDe || "Kursleitung");
     } else {
+      setPageValue(page, "statementTr", statementText(state, "tr", state.fullName || fullNameFallback, salutation));
+      setPageValue(page, "footnoteTr", state.courseStatus === "registered" ? "Bu belge kurs kaydını teyit eder; resmî dil sınavı sertifikası değildir." : "Bu belge kurs katılımını teyit eder; resmî dil sınavı sertifikası değildir.");
       setPageValue(page, "courseNameTr", title || "Almanca Eğitim Programı");
       setPageValue(page, "courseDatesTr", formatDateRange(state, "tr"));
       setPageValue(page, "courseDurationTr", courseDurationText(weeks, "tr"));
@@ -255,7 +301,8 @@
     var tcInput = form.elements.tcNumber;
     var startInput = form.elements.startDate;
     var endInput = form.elements.endDate;
-    var levelInputs = form.querySelectorAll('input[name="level"]');
+    var levelInputs = form.querySelectorAll('input[name="levels"]');
+    var privateLessonInput = form.elements.privateLesson;
     var dateError = document.getElementById("date-error");
 
     clearValidation();
@@ -270,10 +317,11 @@
       setFieldError(tcInput, document.getElementById("tc-number-error"), "11 rakam girin.");
     }
 
-    if (!state.level) {
-      errors.push({ input: levelInputs[0], message: "Bir kurs seviyesi seçin." });
-      document.getElementById("level-error").textContent = "Kurs seviyesi seçimi zorunludur.";
+    if (!state.levels.length && !state.privateLesson) {
+      errors.push({ input: levelInputs[0], message: "En az bir seviye veya Özel ders seçeneğini seçin." });
+      document.getElementById("level-error").textContent = "En az bir seviye seçin veya Özel ders seçeneğini işaretleyin.";
       levelInputs.forEach(function (input) { input.setAttribute("aria-invalid", "true"); });
+      privateLessonInput.setAttribute("aria-invalid", "true");
     }
 
     var startDate = parseInputDate(state.startDate);
@@ -312,6 +360,51 @@
     }, 4500);
   }
 
+  function setCopyStatus(message, isError) {
+    var status = document.getElementById("copy-request-status");
+    status.textContent = message;
+    status.classList.toggle("copy-request__status--error", Boolean(isError));
+  }
+
+  function fallbackCopy(textarea) {
+    textarea.focus();
+    textarea.select();
+    textarea.setSelectionRange(0, textarea.value.length);
+    var copied = document.execCommand("copy");
+    window.getSelection().removeAllRanges();
+    return copied;
+  }
+
+  function copyStudentRequest() {
+    var textarea = document.getElementById("student-request-text");
+    var message = textarea.value.trim();
+    if (!message) {
+      setCopyStatus("Kopyalanacak mesaj boş.", true);
+      return;
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(message).then(function () {
+        setCopyStatus("Mesaj kopyalandı.", false);
+      }).catch(function () {
+        try {
+          var copied = fallbackCopy(textarea);
+          setCopyStatus(copied ? "Mesaj kopyalandı." : "Mesaj kopyalanamadı; metni elle seçebilirsiniz.", !copied);
+        } catch (error) {
+          setCopyStatus("Mesaj kopyalanamadı; metni elle seçebilirsiniz.", true);
+        }
+      });
+      return;
+    }
+
+    try {
+      var copied = fallbackCopy(textarea);
+      setCopyStatus(copied ? "Mesaj kopyalandı." : "Mesaj kopyalanamadı; metni elle seçebilirsiniz.", !copied);
+    } catch (error) {
+      setCopyStatus("Mesaj kopyalanamadı; metni elle seçebilirsiniz.", true);
+    }
+  }
+
   function persistStateIfAllowed() {
     try {
       if (rememberCheckbox.checked) {
@@ -348,8 +441,12 @@
     });
 
     setRadio("salutation", state.salutation);
-    setRadio("level", state.level);
     setRadio("courseStatus", state.courseStatus);
+    var savedLevels = Array.isArray(state.levels) ? state.levels : (state.level ? [state.level] : ["A1"]);
+    form.querySelectorAll('input[name="levels"]').forEach(function (input) {
+      input.checked = savedLevels.includes(input.value);
+    });
+    form.elements.privateLesson.checked = Boolean(state.privateLesson);
     form.querySelectorAll('input[name="lessonDays"]').forEach(function (input) {
       input.checked = Array.isArray(state.lessonDays) && state.lessonDays.includes(input.value);
     });
@@ -376,9 +473,10 @@
   }
 
   function updateCourseNames() {
-    var level = selectedValue("level");
-    form.elements.courseNameTr.value = courseTitle(level, "tr");
-    form.elements.courseNameDe.value = courseTitle(level, "de");
+    var levels = selectedLevels();
+    var privateLesson = form.elements.privateLesson.checked;
+    form.elements.courseNameTr.value = courseTitle(levels, privateLesson, "tr");
+    form.elements.courseNameDe.value = courseTitle(levels, privateLesson, "de");
   }
 
   function setStartupDefaults() {
@@ -441,7 +539,7 @@
       updateDurationField();
     }
 
-    if (event.target.name === "level") {
+    if (event.target.name === "levels" || event.target.name === "privateLesson") {
       updateCourseNames();
     }
 
@@ -462,6 +560,8 @@
   function initializeEvents() {
     form.addEventListener("input", handleFormInput);
     form.addEventListener("change", handleFormInput);
+
+    document.getElementById("copy-request-button").addEventListener("click", copyStudentRequest);
 
     document.getElementById("generate-button").addEventListener("click", function () {
       render();

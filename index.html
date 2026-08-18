@@ -34,6 +34,27 @@
         <p>Alanları doldururken A4 belge önizlemesi otomatik güncellenir.</p>
       </div>
 
+      <section class="copy-request" aria-labelledby="copy-request-title">
+        <div class="copy-request__heading">
+          <div>
+            <p class="eyebrow">HAZIR MESAJ</p>
+            <h2 id="copy-request-title">Öğrenciden bilgi iste</h2>
+          </div>
+          <button class="copy-button" id="copy-request-button" type="button">Mesajı kopyala</button>
+        </div>
+        <textarea id="student-request-text" rows="8">Merhaba,
+
+Kursa katılım belgenizi hazırlayabilmemiz için lütfen aşağıdaki bilgileri iletiniz:
+• Ad Soyad
+• T.C. Kimlik No
+• Açık adres
+• Kayıtlı olduğunuz kurs seviyesi veya seviyeleri
+• Belgenin sunulacağı kurum ya da kullanım amacı (varsa)
+
+Teşekkür ederiz.</textarea>
+        <p id="copy-request-status" class="copy-request__status" role="status" aria-live="polite"></p>
+      </section>
+
       <form id="certificate-form" novalidate autocomplete="off">
         <div id="validation-summary" class="validation-summary" role="alert" tabindex="-1" hidden></div>
 
@@ -72,15 +93,16 @@
           <legend><span>02</span> Kurs</legend>
 
           <div class="field-group">
-            <label class="field-label">Kurs seviyesi <span class="required" aria-hidden="true">*</span></label>
-            <div class="choice-row choice-row--levels" role="radiogroup" aria-label="Kurs seviyesi" aria-describedby="level-error">
-              <label class="choice"><input type="radio" name="level" value="A1" checked><span>A1</span></label>
-              <label class="choice"><input type="radio" name="level" value="A2"><span>A2</span></label>
-              <label class="choice"><input type="radio" name="level" value="B1"><span>B1</span></label>
-              <label class="choice"><input type="radio" name="level" value="B2"><span>B2</span></label>
-              <label class="choice"><input type="radio" name="level" value="C1"><span>C1</span></label>
-              <label class="choice"><input type="radio" name="level" value="C2"><span>C2</span></label>
+            <label class="field-label">Kurs seviyesi <span class="required" aria-hidden="true">*</span> <span class="optional">Birden fazla seçilebilir</span></label>
+            <div class="choice-row choice-row--levels" role="group" aria-label="Kurs seviyeleri" aria-describedby="level-error">
+              <label class="choice"><input type="checkbox" name="levels" value="A1" checked><span>A1</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="A2"><span>A2</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="B1"><span>B1</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="B2"><span>B2</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="C1"><span>C1</span></label>
+              <label class="choice"><input type="checkbox" name="levels" value="C2"><span>C2</span></label>
             </div>
+            <label class="private-lesson-choice"><input id="private-lesson" name="privateLesson" type="checkbox"><span><strong>Özel ders</strong><small>Bire bir eğitim için seçin</small></span></label>
             <small id="level-error" class="field-error"></small>
           </div>
 
@@ -135,7 +157,8 @@
 
           <div class="field-group">
             <label class="field-label">Kurs durumu</label>
-            <div class="choice-row choice-row--two" role="radiogroup" aria-label="Kurs durumu">
+            <div class="choice-row choice-row--status" role="radiogroup" aria-label="Kurs durumu">
+              <label class="choice"><input type="radio" name="courseStatus" value="registered"><span>Başlayacak kursa kayıtlı</span></label>
               <label class="choice"><input type="radio" name="courseStatus" value="ongoing" checked><span>Devam ediyor</span></label>
               <label class="choice"><input type="radio" name="courseStatus" value="completed"><span>Tamamlandı</span></label>
             </div>
@@ -242,7 +265,7 @@
                 <h2 data-value="fullName">AD SOYAD</h2>
               </section>
 
-              <p class="document-statement">İşbu belge, <strong data-value="fullName">AD SOYAD</strong> adlı kursiyerin AYDA Dil Akademisi tarafından yürütülen aşağıda bilgileri belirtilen Almanca eğitim programına katıldığını teyit etmek amacıyla düzenlenmiştir.</p>
+              <p class="document-statement" data-value="statementTr">İşbu belge, kursiyerin aşağıda bilgileri belirtilen Almanca eğitim programına katılım durumunu teyit etmek amacıyla düzenlenmiştir.</p>
 
               <section class="course-highlight">
                 <span>KURS PROGRAMI</span>
@@ -280,7 +303,7 @@
               </section>
 
               <footer class="document-footer">
-                <p>Bu belge kurs katılımını teyit eder; resmî dil sınavı sertifikası değildir.</p>
+                <p data-value="footnoteTr">Bu belge kurs katılımını teyit eder; resmî dil sınavı sertifikası değildir.</p>
                 <div><strong>AYDA Dil Akademisi</strong><span>Kızılay Mah. Necatibey Cad. 17/7 Çankaya / Ankara</span><span>0312 911 25 03 · 0540 911 25 03 · 0540 912 25 03</span><span>www.aydadil.com</span></div>
               </footer>
             </div>
@@ -323,7 +346,7 @@
                 <h2 data-value="fullName">VOR- UND NACHNAME</h2>
               </section>
 
-              <p class="document-statement">Hiermit wird bestätigt, dass <strong><span data-value="salutationDe">Herr</span> <span data-value="fullName">VOR- UND NACHNAME</span></strong> an dem nachstehend aufgeführten Deutschkurs der AYDA Dil Akademisi teilgenommen hat.</p>
+              <p class="document-statement" data-value="statementDe">Hiermit wird die Teilnahme der betreffenden Person an dem nachstehend aufgeführten Deutschkurs bestätigt.</p>
 
               <section class="course-highlight">
                 <span>DEUTSCHKURS</span>
@@ -361,7 +384,7 @@
               </section>
 
               <footer class="document-footer">
-                <p>Diese Bescheinigung bestätigt ausschließlich die Kursteilnahme und stellt kein offizielles Sprachprüfungszertifikat dar.</p>
+                <p data-value="footnoteDe">Diese Bescheinigung bestätigt ausschließlich die Kursteilnahme und stellt kein offizielles Sprachprüfungszertifikat dar.</p>
                 <div><strong>AYDA Dil Akademisi</strong><span>Kızılay Mah. Necatibey Cad. 17/7 Çankaya / Ankara · Türkei</span><span>+90 312 911 25 03 · +90 540 911 25 03 · +90 540 912 25 03</span><span>www.aydadil.com</span></div>
               </footer>
             </div>
