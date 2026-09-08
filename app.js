@@ -244,7 +244,7 @@
       setPageValue(page, "salutationDe", salutation);
       setPageValue(page, "statementDe", statementText(state, "de", state.fullName || fullNameFallback, salutation));
       setPageValue(page, "closingDe", closingText(state, "de"));
-      setPageValue(page, "footnoteDe", state.courseStatus === "registered" ? "Diese Bescheinigung bestätigt ausschließlich die Kursanmeldung und stellt kein offizielles Sprachprüfungszertifikat dar." : "Diese Bescheinigung bestätigt ausschließlich die Kursteilnahme und stellt kein offizielles Sprachprüfungszertifikat dar.");
+      setPageValue(page, "footnoteDe", state.courseStatus === "registered" ? "Diese Bescheinigung bestätigt ausschließlich die Kursanmeldung." : "Diese Bescheinigung bestätigt ausschließlich die Kursteilnahme.");
       setPageValue(page, "courseNameDe", title || "Deutsch als Fremdsprache");
       setPageValue(page, "courseDatesDe", formatDateRange(state, "de"));
       setPageValue(page, "courseDurationDe", courseDurationText(weeks, "de"));
@@ -255,7 +255,7 @@
     } else {
       setPageValue(page, "statementTr", statementText(state, "tr", state.fullName || fullNameFallback, salutation));
       setPageValue(page, "closingTr", closingText(state, "tr"));
-      setPageValue(page, "footnoteTr", state.courseStatus === "registered" ? "Bu belge kurs kaydını teyit eder; resmî dil sınavı sertifikası değildir." : "Bu belge kurs katılımını teyit eder; resmî dil sınavı sertifikası değildir.");
+      setPageValue(page, "footnoteTr", state.courseStatus === "registered" ? "Bu belge kurs kaydını teyit eder." : "Bu belge kurs katılımını teyit eder.");
       setPageValue(page, "courseNameTr", title || "Almanca Eğitim Programı");
       setPageValue(page, "courseDatesTr", formatDateRange(state, "tr"));
       setPageValue(page, "courseDurationTr", courseDurationText(weeks, "tr"));
