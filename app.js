@@ -305,72 +305,69 @@
     });
   }
 
-  function logoDataUrl() {
-    return LOGO_DATA_URI;
-  }
+  function prepareExportClone(clonedDocument, pageId) {
+    var clonedPage = clonedDocument.getElementById(pageId);
+    if (!clonedPage) {
+      return;
+    }
 
-  function collectPageCss() {
-    return Array.from(document.styleSheets).map(function (sheet) {
-      try {
-        return Array.from(sheet.cssRules).map(function (rule) {
-          return rule.cssText;
-        }).join("\n");
-      } catch (error) {
-        return "";
-      }
-    }).join("\n");
-  }
+    var clonedShell = clonedPage.closest(".page-shell");
+    var clonedStage = clonedPage.closest(".document-stage");
+    clonedPage.style.setProperty("width", PAGE_WIDTH + "px", "important");
+    clonedPage.style.setProperty("height", PAGE_HEIGHT + "px", "important");
+    clonedPage.style.setProperty("transform", "none", "important");
+    clonedPage.style.setProperty("box-shadow", "none", "important");
+    clonedPage.style.setProperty("margin", "0", "important");
 
-  function pageSvg(page, embeddedLogo) {
-    var clone = page.cloneNode(true);
-    clone.style.transform = "none";
-    clone.style.boxShadow = "none";
-    clone.style.width = PAGE_WIDTH + "px";
-    clone.style.height = PAGE_HEIGHT + "px";
+    if (clonedShell) {
+      clonedShell.style.setProperty("display", "block", "important");
+      clonedShell.style.setProperty("width", PAGE_WIDTH + "px", "important");
+      clonedShell.style.setProperty("height", PAGE_HEIGHT + "px", "important");
+      clonedShell.style.setProperty("margin", "0", "important");
+      clonedShell.removeAttribute("hidden");
+    }
+    if (clonedStage) {
+      clonedStage.style.setProperty("overflow", "visible", "important");
+    }
 
-    clone.querySelectorAll(".document-logo img").forEach(function (image) {
-      if (embeddedLogo) {
-        image.setAttribute("src", embeddedLogo);
-      } else {
-        image.closest(".document-logo").classList.add("logo-missing");
-        image.remove();
-      }
-    });
-
-    var captureCss = ".document-page{width:" + PAGE_WIDTH + "px;height:" + PAGE_HEIGHT + "px;transform:none;box-shadow:none;margin:0;}";
-    var markup = new XMLSerializer().serializeToString(clone);
-    return "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"" + EXPORT_WIDTH + "\" height=\"" + EXPORT_PAGE_HEIGHT + "\" viewBox=\"0 0 " + PAGE_WIDTH + " " + PAGE_HEIGHT + "\">" +
-      "<foreignObject x=\"0\" y=\"0\" width=\"100%\" height=\"100%\">" +
-      "<div xmlns=\"http://www.w3.org/1999/xhtml\"><style>" + collectPageCss() + captureCss + "</style>" + markup + "</div>" +
-      "</foreignObject></svg>";
-  }
-
-  function drawPageOnCanvas(page, canvas, offsetY, embeddedLogo) {
-    return new Promise(function (resolve, reject) {
-      var svg = pageSvg(page, embeddedLogo);
-      var svgUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml;charset=utf-8" }));
-      var image = new Image();
-      image.addEventListener("load", function () {
-        try {
-          canvas.getContext("2d").drawImage(image, 0, offsetY, EXPORT_WIDTH, EXPORT_PAGE_HEIGHT);
-          URL.revokeObjectURL(svgUrl);
-          resolve();
-        } catch (error) {
-          URL.revokeObjectURL(svgUrl);
-          reject(error);
-        }
-      });
-      image.addEventListener("error", function () {
-        URL.revokeObjectURL(svgUrl);
-        reject(new Error("Belge sayfası resme dönüştürülemedi."));
-      });
-      image.src = svgUrl;
+    clonedPage.querySelectorAll(".document-logo img").forEach(function (image) {
+      image.setAttribute("src", LOGO_DATA_URI);
+      image.closest(".document-logo").classList.remove("logo-missing");
     });
   }
 
-  function safeFileName(value) {
-    var normalized = (value || "Ogrenci").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-    return normalized.replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "Ogrenci";
+  async function renderPageCanvas(page) {
+    if (typeof window.html2canvas !== "function") {
+      throw new Error("PNG dönüştürücüsü yüklenemedi.");
+    }
+
+    return window.html2canvas(page, {
+      allowTaint: false,
+      backgroundColor: "#ffffff",
+      height: PAGE_HEIGHT,
+      imageTimeout: 0,
+      logging: false,
+      onclone: function (clonedDocument) {
+        prepareExportClone(clonedDocument, page.id);
+      },
+      removeContainer: true,
+      scale: EXPORT_PAGE_HEIGHT / PAGE_HEIGHT,
+      scrollX: 0,
+      scrollY: 0,
+      useCORS: false,
+      width: PAGE_WIDTH,
+      windowHeight: Math.ceil(PAGE_HEIGHT),
+      windowWidth: Math.ceil(PAGE_WIDTH)
+    });
+  }
+
+  function safeFilePart(value) {
+    var normalized = (value || "Katılımcı").replace(/\s+/g, " ").trim();
+    return normalized.replace(/[<>:"/\\|?*\u0000-\u001f]/g, "-").replace(/[. ]+$/g, "") || "Katılımcı";
+  }
+
+  function certificateFileName(fullName, language) {
+    return "AYDA KURSA KATILIM BELGESİ _ " + safeFilePart(fullName) + " _ " + language + ".png";
   }
 
   function downloadCanvas(canvas, fileName) {
@@ -406,20 +403,29 @@
     setStatus("Türkçe ve Almanca sayfalar yüksek çözünürlükte hazırlanıyor.");
 
     try {
-      var canvas = document.createElement("canvas");
-      canvas.width = EXPORT_WIDTH;
-      canvas.height = EXPORT_PAGE_HEIGHT * 2;
-      var context = canvas.getContext("2d");
-      context.fillStyle = "#ffffff";
-      context.fillRect(0, 0, canvas.width, canvas.height);
-      var embeddedLogo = logoDataUrl();
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
       var pages = document.querySelectorAll(".document-page");
-      await drawPageOnCanvas(pages[0], canvas, 0, embeddedLogo);
-      await drawPageOnCanvas(pages[1], canvas, EXPORT_PAGE_HEIGHT, embeddedLogo);
-      await downloadCanvas(canvas, "AYDA-" + safeFileName(readState().fullName) + "-TR-DE-300DPI.png");
-      setStatus("2480 × 7016 piksellik Türkçe + Almanca PNG indirildi.");
+      if (pages.length !== 2) {
+        throw new Error("Türkçe ve Almanca belge sayfaları bulunamadı.");
+      }
+
+      var fullName = readState().fullName;
+      var renderedPage = await renderPageCanvas(pages[0]);
+      await downloadCanvas(renderedPage, certificateFileName(fullName, "TR"));
+      renderedPage.width = 1;
+      renderedPage.height = 1;
+
+      renderedPage = await renderPageCanvas(pages[1]);
+      await downloadCanvas(renderedPage, certificateFileName(fullName, "DE"));
+      renderedPage.width = 1;
+      renderedPage.height = 1;
+      setStatus("Türkçe ve Almanca PNG dosyaları ayrı ayrı indirildi.");
     } catch (error) {
-      setStatus("PNG hazırlanamadı. PDF / Yazdır seçeneğini kullanabilirsiniz.");
+      console.error("PNG dışa aktarma hatası:", error);
+      setStatus("PNG hazırlanamadı. Sayfayı yenileyip tekrar deneyin.");
     } finally {
       button.disabled = false;
       button.textContent = originalText;

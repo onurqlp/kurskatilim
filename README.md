@@ -10,10 +10,13 @@ AYDA Dil Akademisi için Türkçe ve Almanca kursa katılım belgesi hazırlayan
     ├── app.js
     ├── README.md
     ├── .nojekyll
+    ├── vendor/
+    │   ├── html2canvas.min.js
+    │   └── html2canvas.LICENSE.txt
     └── assets/
         └── logo.png
 
-PDF ve yüksek çözünürlüklü PNG çıktısı tamamen tarayıcı içinde hazırlanır. Haricî kütüphane veya vendor klasörü gerekmez.
+PDF ve yüksek çözünürlüklü PNG çıktısı tamamen tarayıcı içinde hazırlanır. PNG dönüştürme için html2canvas uygulamanın içinde yerel olarak sunulur; CDN veya haricî ağ isteği kullanılmaz.
 
 ## Kullanım
 
@@ -21,10 +24,10 @@ PDF ve yüksek çözünürlüklü PNG çıktısı tamamen tarayıcı içinde haz
 2. Gerekirse “Öğrenciden bilgi iste” alanındaki hazır mesajı kopyalayıp öğrenciye gönderin.
 3. Kursiyer, kurs ve belge alanlarını doldurun. Birden fazla seviye ve özel ders birlikte seçilebilir.
 4. TR + DE belge oluştur düğmesine basın.
-5. Canva için “Yüksek kalite PNG indir” düğmesini veya yazdırmak için “PDF / Yazdır” düğmesini kullanın.
+5. Canva için “TR + DE PNG indir” düğmesini veya yazdırmak için “PDF / Yazdır” düğmesini kullanın.
 6. PDF için açılan yazdırma penceresinde hedef olarak “PDF olarak kaydet” seçeneğini kullanın.
 
-Her çıktı daima iki A4 sayfadan oluşur: ilk sayfa Türkçe, ikinci sayfa Almancadır. PNG çıktısı her iki sayfayı 2480 × 7016 piksel boyutunda tek görselde birleştirir. PDF'de doğru renkler için tarayıcının yazdırma ayarlarında “Arka plan grafikleri” seçeneğini etkinleştirin.
+Her çıktı daima Türkçe ve Almanca olarak hazırlanır. PNG düğmesi iki ayrı 2480 × 3508 piksel görsel indirir. Dosyalar `AYDA KURSA KATILIM BELGESİ _ Katılımcı İsmi _ TR.png` ve `AYDA KURSA KATILIM BELGESİ _ Katılımcı İsmi _ DE.png` biçiminde otomatik adlandırılır. PDF'de doğru renkler için tarayıcının yazdırma ayarlarında “Arka plan grafikleri” seçeneğini etkinleştirin.
 
 ## Canva düzenlemesi
 
@@ -54,7 +57,7 @@ Ortak veya paylaşılan bir bilgisayarda hatırlama seçeneğini açmayın. İş
 ## Desteklenen davranışlar
 
 - Her zaman iki sayfalı Türkçe + Almanca çıktı
-- Canva için 2480 × 7016 piksel yüksek çözünürlüklü PNG
+- Canva için ayrı ayrı indirilen 2480 × 3508 piksel Türkçe ve Almanca PNG dosyaları
 - AYDA Ankara Yabancı Dil Akademisi logosu
 - Otomatik düzenlenme tarihi; görünür belge numarası kullanılmaz
 - İsteğe bağlı “Verileceği kurum” alanı ve iki dilde uyarlanan kapanış metni

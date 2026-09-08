@@ -9,6 +9,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>AYDA Dil Akademisi | Kursa Katılım Belgesi</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="vendor/html2canvas.min.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body data-output-mode="both">
@@ -203,7 +204,7 @@ Teşekkür ederiz.</textarea>
           <div class="output-actions" aria-label="Belge çıktı seçenekleri">
             <button class="button button--primary" id="generate-button" type="button">TR + DE belge oluştur</button>
             <button class="button button--quiet" id="preview-button" type="button">Önizle</button>
-            <button class="button button--image" id="png-button" type="button">Yüksek kalite PNG indir</button>
+            <button class="button button--image" id="png-button" type="button">TR + DE PNG indir</button>
             <button class="button button--print" id="print-button" type="button">PDF / Yazdır</button>
           </div>
 
@@ -227,7 +228,7 @@ Teşekkür ederiz.</textarea>
 
       <div class="document-stage" id="document-stage">
         <div class="page-shell" data-page="tr">
-          <article class="document-page" lang="tr" aria-label="Türkçe kursa katılım belgesi">
+          <article class="document-page" id="certificate-page-tr" lang="tr" aria-label="Türkçe kursa katılım belgesi">
             <div class="document-rail" aria-hidden="true"></div>
             <div class="document-accent" aria-hidden="true"></div>
             <div class="watermark" aria-hidden="true">AYDA</div>
@@ -309,7 +310,7 @@ Teşekkür ederiz.</textarea>
         </div>
 
         <div class="page-shell" data-page="de">
-          <article class="document-page" lang="de" aria-label="Deutsche Teilnahmebestätigung">
+          <article class="document-page" id="certificate-page-de" lang="de" aria-label="Deutsche Teilnahmebestätigung">
             <div class="document-rail" aria-hidden="true"></div>
             <div class="document-accent" aria-hidden="true"></div>
             <div class="watermark" aria-hidden="true">AYDA</div>
