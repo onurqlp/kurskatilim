@@ -168,15 +168,11 @@ Teşekkür ederiz.</textarea>
         <fieldset class="form-section">
           <legend><span>03</span> Belge</legend>
 
-          <div class="field-row">
-            <div class="field-group">
-              <label for="document-number">Belge numarası</label>
-              <input id="document-number" name="documentNumber" type="text" maxlength="50">
-            </div>
-            <div class="field-group">
-              <label for="issue-date">Düzenlenme tarihi</label>
-              <input id="issue-date" name="issueDate" type="date">
-            </div>
+          <p class="auto-date-note"><strong>Düzenlenme tarihi otomatik</strong><span>Belgeye bugünün tarihi eklenir.</span></p>
+
+          <div class="field-group">
+            <label for="recipient-institution">Verileceği kurum <span class="optional">İsteğe bağlı</span></label>
+            <input id="recipient-institution" name="recipientInstitution" type="text" maxlength="140" placeholder="Örn. Almanya Büyükelçiliği">
           </div>
 
           <div class="field-group">
@@ -207,6 +203,7 @@ Teşekkür ederiz.</textarea>
           <div class="output-actions" aria-label="Belge çıktı seçenekleri">
             <button class="button button--primary" id="generate-button" type="button">TR + DE belge oluştur</button>
             <button class="button button--quiet" id="preview-button" type="button">Önizle</button>
+            <button class="button button--image" id="png-button" type="button">Yüksek kalite PNG indir</button>
             <button class="button button--print" id="print-button" type="button">PDF / Yazdır</button>
           </div>
 
@@ -237,7 +234,8 @@ Teşekkür ederiz.</textarea>
             <div class="document-content">
               <header class="document-header">
                 <div class="document-logo">
-                  <div class="logo-fallback"><strong>AYDA</strong><span>DİL AKADEMİSİ</span></div>
+                  <img src="assets/logo.png" alt="AYDA Ankara Yabancı Dil Akademisi logosu">
+                  <div class="logo-fallback"><strong>AYDA</strong><span>ANKARA YABANCI DİL AKADEMİSİ</span></div>
                 </div>
                 <address class="document-contact">
                   <strong>AYDA Dil Akademisi</strong>
@@ -256,7 +254,6 @@ Teşekkür ederiz.</textarea>
               </div>
 
               <div class="document-meta">
-                <span><b>Belge No</b><span data-value="documentNumber">—</span></span>
                 <span><b>Düzenlenme Tarihi</b><span data-value="issueDateTr">—</span></span>
               </div>
 
@@ -282,9 +279,10 @@ Teşekkür ederiz.</textarea>
                 <div><dt>Ders Günleri</dt><dd data-value="lessonDaysTr">—</dd></div>
                 <div><dt>Eğitim Şekli</dt><dd data-value="educationTypeTr">Canlı Online</dd></div>
                 <div><dt>Kurs Durumu</dt><dd data-value="courseStatusTr">Devam ediyor</dd></div>
+                <div data-row="recipientInstitution" class="row-hidden"><dt>Verileceği Kurum</dt><dd data-value="recipientInstitution">—</dd></div>
               </dl>
 
-              <p class="document-closing">Bu belge, ilgilinin talebi üzerine ilgili resmî makamlara ibraz edilmek üzere düzenlenmiştir.</p>
+              <p class="document-closing" data-value="closingTr">Bu belge, ilgilinin talebi üzerine ilgili resmî makamlara ibraz edilmek üzere düzenlenmiştir.</p>
 
               <section class="signature-grid" aria-label="Onay bilgileri">
                 <div class="signature-cell signature-cell--person">
@@ -303,7 +301,7 @@ Teşekkür ederiz.</textarea>
               </section>
 
               <footer class="document-footer">
-                <p data-value="footnoteTr">Bu belge kurs katılımını teyit eder.</p>
+                <p data-value="footnoteTr">Bu belge kurs katılımını teyit eder; resmî dil sınavı sertifikası değildir.</p>
                 <div><strong>AYDA Dil Akademisi</strong><span>Kızılay Mah. Necatibey Cad. 17/7 Çankaya / Ankara</span><span>0312 911 25 03 · 0540 911 25 03 · 0540 912 25 03</span><span>www.aydadil.com</span></div>
               </footer>
             </div>
@@ -318,7 +316,8 @@ Teşekkür ederiz.</textarea>
             <div class="document-content">
               <header class="document-header">
                 <div class="document-logo">
-                  <div class="logo-fallback"><strong>AYDA</strong><span>DİL AKADEMİSİ</span></div>
+                  <img src="assets/logo.png" alt="Logo der AYDA Ankara Yabancı Dil Akademisi">
+                  <div class="logo-fallback"><strong>AYDA</strong><span>ANKARA YABANCI DİL AKADEMİSİ</span></div>
                 </div>
                 <address class="document-contact">
                   <strong>AYDA Dil Akademisi</strong>
@@ -337,7 +336,6 @@ Teşekkür ederiz.</textarea>
               </div>
 
               <div class="document-meta">
-                <span><b>Dokument-Nr.</b><span data-value="documentNumber">—</span></span>
                 <span><b>Ausstellungsdatum</b><span data-value="issueDateDe">—</span></span>
               </div>
 
@@ -363,9 +361,10 @@ Teşekkür ederiz.</textarea>
                 <div><dt>Unterrichtstage</dt><dd data-value="lessonDaysDe">—</dd></div>
                 <div><dt>Unterrichtsform</dt><dd data-value="educationTypeDe">Live-Online-Unterricht</dd></div>
                 <div><dt>Kursstatus</dt><dd data-value="courseStatusDe">Laufender Kurs</dd></div>
+                <div data-row="recipientInstitution" class="row-hidden"><dt>Vorzulegende Stelle</dt><dd data-value="recipientInstitution">—</dd></div>
               </dl>
 
-              <p class="document-closing">Diese Bescheinigung wurde auf Wunsch der betreffenden Person zur Vorlage bei den zuständigen Behörden ausgestellt.</p>
+              <p class="document-closing" data-value="closingDe">Diese Bescheinigung wurde auf Wunsch der betreffenden Person zur Vorlage bei den zuständigen Behörden ausgestellt.</p>
 
               <section class="signature-grid" aria-label="Bestätigungsangaben">
                 <div class="signature-cell signature-cell--person">
